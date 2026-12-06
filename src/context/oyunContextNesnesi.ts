@@ -6,6 +6,7 @@ export interface OyunContextDegeri {
   oyunEkle: (veri: OyunFormVerisi) => Oyun
   oyunGuncelle: (id: string, veri: OyunFormVerisi) => void
   oyunSil: (id: string) => void
+  ornekleriYukle: () => void
 }
 
 export const OyunContext = createContext<OyunContextDegeri | null>(null)

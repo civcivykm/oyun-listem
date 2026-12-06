@@ -1,6 +1,6 @@
 # Oyun Listem
 
-Oynadığın oyunları kaydedip puanladığın, puanlarına göre de yeni oyun önerileri aldığın bir web uygulaması. Veriler tarayıcıda (LocalStorage) saklanır; hesap ya da sunucu gerekmez.
+Oynadığın oyunları kaydedip puanladığın, puanlarına göre de yeni oyun önerileri aldığın bir web uygulaması. Her kullanıcı kendi hesabıyla giriş yapar ve kendi listesini görür. Veriler tarayıcıda (LocalStorage) saklanır; sunucu gerekmez.
 
 > Software Persona — Web Geliştirme; JavaScript eğitimi bitirme projesidir.
 
@@ -19,10 +19,22 @@ Oynadığın oyunları kaydedip puanladığın, puanlarına göre de yeni oyun �
 | Güncelle | Kartın üzerindeki **Düzenle** butonu. |
 | Sil | Kartın üzerindeki **Sil** butonu (onay penceresiyle). |
 
+**Kullanıcı hesapları**
+
+- **Kayıt ve giriş:** Kullanıcı adı ve şifreyle hesap oluşturulur. Kullanıcı adı 3–20 karakter (harf, rakam, alt çizgi), şifre en az 6 karakter olmalıdır; aynı kullanıcı adı ikinci kez alınamaz.
+- **Kişiye özel liste:** Her hesabın oyun listesi ayrı tutulur; bir kullanıcı diğerinin listesini göremez.
+- **Korumalı sayfalar:** Giriş yapılmadan Oyunlarım ve Öneriler sayfaları açılmaz, giriş sayfasına yönlendirilir. Giriş yapınca açılmak istenen sayfaya dönülür.
+- **Şifre güvenliği:** Şifreler düz metin olarak saklanmaz. Her kullanıcıya rastgele bir *tuz* üretilir ve şifre Web Crypto API'nin PBKDF2 (SHA-256) yöntemiyle özetlenerek kaydedilir.
+- Oturum sayfa yenilendiğinde açık kalır; **Çıkış yap** ile kapatılır.
+
+> Not: Proje sunucusuz olduğu için hesaplar yalnızca kullanıldığı tarayıcıda geçerlidir. Gerçek bir üründe hesap bilgileri bir sunucuda tutulmalıdır.
+
+![Giriş sayfası](docs/giris.png)
+
 **Diğer özellikler**
 
 - **Öneriler sayfası:** Yüksek puan verdiğin oyunların türlerine ve özelliklerine (açık dünya, hikaye odaklı vb.) göre 35 oyunluk katalogdan öneri yapar. Düşük puan verdiğin oyunlara benzeyenleri geri plana atar. Önerilen oyun tek tıkla listeye eklenebilir.
-- **Kalıcı veri:** Liste LocalStorage'da tutulur; sayfa yenilense de kaybolmaz. İlk açılışta örnek oyunlar gelir.
+- **Kalıcı veri:** Liste LocalStorage'da tutulur; sayfa yenilense de kaybolmaz. Liste boşken **Örnek oyunlarla dene** butonuyla hazır örnekler yüklenebilir.
 - **Doğrulama:** Aynı oyun iki kez eklenemez; oynanan oyunlar için 1–10 arası puan zorunludur.
 - **Mobil uyumlu** tasarım.
 
@@ -62,6 +74,9 @@ npm run build
 src/
 ├── components/        # Tekrar kullanılan arayüz parçaları
 │   ├── Navbar.tsx
+│   ├── Logo.tsx
+│   ├── HesapCercevesi.tsx  # Giriş/kayıt sayfalarının ortak kartı
+│   ├── HesapAlani.tsx      # Kullanıcı adı ve şifre alanı
 │   ├── OyunKarti.tsx
 │   ├── OyunFormu.tsx       # Ekleme ve düzenleme penceresi
 │   ├── FiltreCubugu.tsx
@@ -71,17 +86,22 @@ src/
 ├── pages/             # Sayfalar
 │   ├── OyunlarimSayfasi.tsx
 │   ├── OnerilerSayfasi.tsx
+│   ├── GirisSayfasi.tsx
+│   ├── KayitSayfasi.tsx
 │   └── BulunamadiSayfasi.tsx
 ├── interfaces/        # TypeScript tipleri
 │   ├── Oyun.ts
-│   └── Katalog.ts
+│   ├── Katalog.ts
+│   └── Kullanici.ts
 ├── context/
-│   └── OyunContext.tsx     # Oyun listesi + LocalStorage
+│   ├── OturumContext.tsx   # Kayıt, giriş, çıkış
+│   └── OyunContext.tsx     # Kullanıcının oyun listesi + LocalStorage
 ├── data/
 │   ├── katalog.ts          # Öneriler için oyun kataloğu
-│   └── ornekOyunlar.ts     # İlk açılıştaki örnek veriler
+│   └── ornekOyunlar.ts     # "Örnek oyunlarla dene" verileri
 ├── utils/
 │   ├── oneri.ts            # Öneri algoritması
+│   ├── sifre.ts            # Şifre özetleme (PBKDF2)
 │   └── sabitler.ts         # Türler, platformlar, durumlar
 ├── App.tsx
 ├── main.tsx

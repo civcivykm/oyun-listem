@@ -30,4 +30,10 @@ export function durumBilgisi(durum: OyunDurumu) {
   return DURUMLAR.find((d) => d.deger === durum) ?? DURUMLAR[0]
 }
 
-export const DEPOLAMA_ANAHTARI = 'oyun-listem:oyunlar'
+export const ESKI_OYUN_ANAHTARI = 'oyun-listem:oyunlar'
+export const KULLANICILAR_ANAHTARI = 'oyun-listem:kullanicilar'
+export const OTURUM_ANAHTARI = 'oyun-listem:oturum'
+
+export function oyunAnahtari(kullaniciAdi: string) {
+  return `oyun-listem:oyunlar:${kullaniciAdi.toLocaleLowerCase('tr')}`
+}

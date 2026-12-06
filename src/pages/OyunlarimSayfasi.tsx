@@ -15,7 +15,7 @@ interface Props {
 const BASLANGIC_FILTRESI: Filtre = { arama: '', tur: '', platform: '', durum: '', siralama: 'yeni' }
 
 export default function OyunlarimSayfasi({ onYeniOyun, onDuzenle, onBildir }: Props) {
-  const { oyunlar, oyunSil } = useOyunlar()
+  const { oyunlar, oyunSil, ornekleriYukle } = useOyunlar()
   const [filtre, setFiltre] = useState<Filtre>(BASLANGIC_FILTRESI)
   const [silinecek, setSilinecek] = useState<Oyun | null>(null)
 
@@ -53,9 +53,17 @@ export default function OyunlarimSayfasi({ onYeniOyun, onDuzenle, onBildir }: Pr
       <section className="mx-auto max-w-xl px-5 py-24 text-center">
         <h1 className="font-baslik text-4xl font-extrabold">Listen şimdilik boş</h1>
         <p className="mt-3 text-lg text-soluk">Oynadığın ilk oyunu ekle, puanını ver; öneriler de buna göre şekillensin.</p>
-        <button onClick={onYeniOyun} className="mt-8 rounded-full bg-puan px-7 py-3 font-bold text-gece hover:brightness-110">
-          İlk oyunu ekle
-        </button>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <button onClick={onYeniOyun} className="rounded-full bg-puan px-7 py-3 font-bold text-gece hover:brightness-110">
+            İlk oyunu ekle
+          </button>
+          <button
+            onClick={ornekleriYukle}
+            className="rounded-full border border-cizgi px-7 py-3 font-bold text-soluk hover:border-soluk hover:text-yazi"
+          >
+            Örnek oyunlarla dene
+          </button>
+        </div>
       </section>
     )
   }

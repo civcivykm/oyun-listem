@@ -1,14 +1,32 @@
 import { useRef, useState } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import type { Oyun, OyunFormVerisi } from './interfaces/Oyun'
 import type { KatalogOyunu } from './interfaces/Katalog'
 import { OyunProvider } from './context/OyunContext'
 import { useOyunlar } from './context/useOyunlar'
+import { OturumProvider } from './context/OturumContext'
+import { useOturum } from './context/useOturum'
 import Navbar from './components/Navbar'
 import OyunFormu from './components/OyunFormu'
 import OyunlarimSayfasi from './pages/OyunlarimSayfasi'
 import OnerilerSayfasi from './pages/OnerilerSayfasi'
 import BulunamadiSayfasi from './pages/BulunamadiSayfasi'
+import GirisSayfasi from './pages/GirisSayfasi'
+import KayitSayfasi from './pages/KayitSayfasi'
+
+interface YonlendirmeDurumu {
+  hedef?: string
+}
+
+function GirisSonrasiYonlendir() {
+  const hedef = (useLocation().state as YonlendirmeDurumu | null)?.hedef ?? '/'
+  return <Navigate to={hedef} replace />
+}
+
+function GiriseYonlendir() {
+  const { pathname } = useLocation()
+  return <Navigate to="/giris" replace state={{ hedef: pathname } satisfies YonlendirmeDurumu} />
+}
 
 function Uygulama() {
   const { oyunlar, oyunEkle, oyunGuncelle } = useOyunlar()
@@ -61,6 +79,8 @@ function Uygulama() {
         <Routes>
           <Route path="/" element={<OyunlarimSayfasi onYeniOyun={() => yeniOyunFormu()} onDuzenle={duzenlemeFormu} onBildir={bildir} />} />
           <Route path="/oneriler" element={<OnerilerSayfasi onListeyeEkle={onerilenOyunuEkle} />} />
+          <Route path="/giris" element={<GirisSonrasiYonlendir />} />
+          <Route path="/kayit" element={<GirisSonrasiYonlendir />} />
           <Route path="*" element={<BulunamadiSayfasi />} />
         </Routes>
       </main>
@@ -88,12 +108,32 @@ function Uygulama() {
   )
 }
 
+function Kok() {
+  const { kullanici } = useOturum()
+
+  if (!kullanici) {
+    return (
+      <Routes>
+        <Route path="/giris" element={<GirisSayfasi />} />
+        <Route path="/kayit" element={<KayitSayfasi />} />
+        <Route path="*" element={<GiriseYonlendir />} />
+      </Routes>
+    )
+  }
+
+  return (
+    <OyunProvider key={kullanici} kullaniciAdi={kullanici}>
+      <Uygulama />
+    </OyunProvider>
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <OyunProvider>
-        <Uygulama />
-      </OyunProvider>
+      <OturumProvider>
+        <Kok />
+      </OturumProvider>
     </BrowserRouter>
   )
 }

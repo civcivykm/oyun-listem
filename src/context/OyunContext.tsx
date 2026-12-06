@@ -1,28 +1,34 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Oyun, OyunFormVerisi } from '../interfaces/Oyun'
 import { ORNEK_OYUNLAR } from '../data/ornekOyunlar'
-import { DEPOLAMA_ANAHTARI } from '../utils/sabitler'
+import { oyunAnahtari } from '../utils/sabitler'
 import { OyunContext } from './oyunContextNesnesi'
 
-function kayitliOyunlariOku(): Oyun[] {
+function kayitliOyunlariOku(anahtar: string): Oyun[] {
   try {
-    const kayit = localStorage.getItem(DEPOLAMA_ANAHTARI)
-    return kayit ? (JSON.parse(kayit) as Oyun[]) : ORNEK_OYUNLAR
+    const kayit = localStorage.getItem(anahtar)
+    return kayit ? (JSON.parse(kayit) as Oyun[]) : []
   } catch {
-    return ORNEK_OYUNLAR
+    return []
   }
 }
 
-export function OyunProvider({ children }: { children: ReactNode }) {
-  const [oyunlar, setOyunlar] = useState<Oyun[]>(kayitliOyunlariOku)
+interface Props {
+  kullaniciAdi: string
+  children: ReactNode
+}
+
+export function OyunProvider({ kullaniciAdi, children }: Props) {
+  const anahtar = oyunAnahtari(kullaniciAdi)
+  const [oyunlar, setOyunlar] = useState<Oyun[]>(() => kayitliOyunlariOku(anahtar))
 
   useEffect(() => {
     try {
-      localStorage.setItem(DEPOLAMA_ANAHTARI, JSON.stringify(oyunlar))
+      localStorage.setItem(anahtar, JSON.stringify(oyunlar))
     } catch {
       console.warn('Oyunlar tarayıcıya kaydedilemedi')
     }
-  }, [oyunlar])
+  }, [anahtar, oyunlar])
 
   function oyunEkle(veri: OyunFormVerisi) {
     const simdi = new Date().toISOString()
@@ -42,7 +48,13 @@ export function OyunProvider({ children }: { children: ReactNode }) {
     setOyunlar((onceki) => onceki.filter((oyun) => oyun.id !== id))
   }
 
+  function ornekleriYukle() {
+    setOyunlar(ORNEK_OYUNLAR.map((oyun) => ({ ...oyun, id: crypto.randomUUID() })))
+  }
+
   return (
-    <OyunContext.Provider value={{ oyunlar, oyunEkle, oyunGuncelle, oyunSil }}>{children}</OyunContext.Provider>
+    <OyunContext.Provider value={{ oyunlar, oyunEkle, oyunGuncelle, oyunSil, ornekleriYukle }}>
+      {children}
+    </OyunContext.Provider>
   )
 }
