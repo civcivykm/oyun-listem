@@ -1,5 +1,5 @@
 import type { Filtre } from '../interfaces/Oyun'
-import { DURUMLAR, PLATFORMLAR, TURLER } from '../utils/sabitler'
+import { PLATFORMLAR, TURLER } from '../utils/sabitler'
 
 interface Props {
   filtre: Filtre
@@ -7,7 +7,7 @@ interface Props {
 }
 
 const alanSinifi =
-  'rounded-xl border border-cizgi bg-raf px-3 py-2.5 text-sm text-yazi placeholder:text-soluk focus:border-puan focus:outline-none'
+  'rounded-xl border border-cizgi bg-raf/80 px-3 py-2.5 text-sm text-yazi placeholder:text-soluk focus:border-puan focus:outline-none'
 
 export default function FiltreCubugu({ filtre, onDegistir }: Props) {
   function guncelle<K extends keyof Filtre>(alan: K, deger: Filtre[K]) {
@@ -20,19 +20,10 @@ export default function FiltreCubugu({ filtre, onDegistir }: Props) {
         type="search"
         value={filtre.arama}
         onChange={(e) => guncelle('arama', e.target.value)}
-        placeholder="Oyun ara"
+        placeholder="Listende ara"
         aria-label="Oyun ara"
         className={`${alanSinifi} min-w-52 flex-1`}
       />
-
-      <select value={filtre.durum} onChange={(e) => guncelle('durum', e.target.value as Filtre['durum'])} aria-label="Duruma göre filtrele" className={alanSinifi}>
-        <option value="">Tüm durumlar</option>
-        {DURUMLAR.map((d) => (
-          <option key={d.deger} value={d.deger}>
-            {d.ad}
-          </option>
-        ))}
-      </select>
 
       <select value={filtre.tur} onChange={(e) => guncelle('tur', e.target.value)} aria-label="Türe göre filtrele" className={alanSinifi}>
         <option value="">Tüm türler</option>

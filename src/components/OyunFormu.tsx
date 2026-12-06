@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Oyun, OyunDurumu, OyunFormVerisi } from '../interfaces/Oyun'
 import { KATALOG } from '../data/katalog'
 import { katalogdaBul } from '../utils/oneri'
+import Kapak from './Kapak'
 import { DURUMLAR, PLATFORMLAR, TURLER } from '../utils/sabitler'
 
 interface Props {
@@ -76,10 +77,19 @@ export default function OyunFormu({ acik, duzenlenen, baslangicVerisi, mevcutAdl
     <dialog
       ref={pencere}
       onClose={onKapat}
-      className="m-auto w-[min(34rem,92vw)] rounded-3xl border border-cizgi bg-raf p-0 text-yazi"
+      className="m-auto max-h-[92svh] w-[min(34rem,92vw)] rounded-3xl border border-cizgi bg-raf p-0 text-yazi"
     >
       <form onSubmit={gonder} className="flex flex-col gap-4 p-6">
-        <h2 className="font-baslik text-2xl font-extrabold">{duzenlenen ? 'Oyunu düzenle' : 'Yeni oyun ekle'}</h2>
+        <div className="flex items-end gap-4">
+          <Kapak
+            ad={form.ad.trim() || 'Oyun adı'}
+            tur={form.tur}
+            platformlar={[form.platform]}
+            boyut="kucuk"
+            className="w-20 shrink-0 sm:w-24"
+          />
+          <h2 className="font-baslik text-2xl font-extrabold leading-tight">{duzenlenen ? 'Oyunu düzenle' : 'Yeni oyun ekle'}</h2>
+        </div>
 
         <label className="flex flex-col gap-1.5 text-sm font-bold text-soluk">
           Oyun adı

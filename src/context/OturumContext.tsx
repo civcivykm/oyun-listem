@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import type { Kullanici } from '../interfaces/Kullanici'
 import { sifreyiOzetle, tuzUret } from '../utils/sifre'
-import { ESKI_OYUN_ANAHTARI, KULLANICILAR_ANAHTARI, OTURUM_ANAHTARI, oyunAnahtari } from '../utils/sabitler'
+import { KULLANICILAR_ANAHTARI, OTURUM_ANAHTARI } from '../utils/sabitler'
 import { OturumContext } from './oturumContextNesnesi'
 
 const KULLANICI_ADI_KURALI = /^[A-Za-z0-9_çğıöşüÇĞİÖŞÜ]{3,20}$/
@@ -38,14 +38,6 @@ function oturumuKaydet(kullaniciAdi: string | null) {
   }
 }
 
-function eskiListeyiTasi(kullaniciAdi: string) {
-  const eskiListe = localStorage.getItem(ESKI_OYUN_ANAHTARI)
-  if (eskiListe) {
-    localStorage.setItem(oyunAnahtari(kullaniciAdi), eskiListe)
-    localStorage.removeItem(ESKI_OYUN_ANAHTARI)
-  }
-}
-
 export function OturumProvider({ children }: { children: ReactNode }) {
   const [kullanici, setKullanici] = useState<string | null>(kayitliOturumuOku)
 
@@ -74,7 +66,6 @@ export function OturumProvider({ children }: { children: ReactNode }) {
 
     try {
       localStorage.setItem(KULLANICILAR_ANAHTARI, JSON.stringify([...kullanicilar, yeniKullanici]))
-      if (kullanicilar.length === 0) eskiListeyiTasi(ad)
     } catch {
       return 'Hesap tarayıcıya kaydedilemedi. Tarayıcının depolama iznini kontrol et.'
     }

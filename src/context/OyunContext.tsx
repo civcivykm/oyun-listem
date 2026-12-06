@@ -1,13 +1,15 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Oyun, OyunFormVerisi } from '../interfaces/Oyun'
 import { ORNEK_OYUNLAR } from '../data/ornekOyunlar'
-import { oyunAnahtari } from '../utils/sabitler'
+import { ESKI_OYUN_ANAHTARI, oyunAnahtari } from '../utils/sabitler'
 import { OyunContext } from './oyunContextNesnesi'
 
 function kayitliOyunlariOku(anahtar: string): Oyun[] {
   try {
+    localStorage.removeItem(ESKI_OYUN_ANAHTARI)
     const kayit = localStorage.getItem(anahtar)
-    return kayit ? (JSON.parse(kayit) as Oyun[]) : []
+    const oyunlar = kayit ? (JSON.parse(kayit) as Oyun[]) : []
+    return oyunlar.filter((oyun) => !oyun.id.startsWith('ornek-'))
   } catch {
     return []
   }

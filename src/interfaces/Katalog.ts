@@ -3,7 +3,7 @@ export interface KatalogOyunu {
   tur: string
   platformlar: string[]
   etiketler: string[]
-  yil: number
+  yil: number | null
 }
 
 export interface Oneri {

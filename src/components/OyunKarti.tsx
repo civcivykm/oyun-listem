@@ -1,5 +1,6 @@
 import type { Oyun } from '../interfaces/Oyun'
 import { durumBilgisi } from '../utils/sabitler'
+import Kapak from './Kapak'
 import PuanRozeti from './PuanRozeti'
 
 interface Props {
@@ -12,42 +13,43 @@ export default function OyunKarti({ oyun, onDuzenle, onSil }: Props) {
   const durum = durumBilgisi(oyun.durum)
 
   return (
-    <article
-      className="flex flex-col gap-4 rounded-2xl border border-cizgi/70 bg-raf p-5"
-      style={{ boxShadow: `inset 4px 0 0 ${durum.renk}` }}
-    >
-      <div className="flex items-start gap-4">
-        <div className="min-w-0 flex-1">
-          <h3 className="font-baslik text-lg font-semibold leading-snug">{oyun.ad}</h3>
-          <p className="mt-1 text-sm text-soluk">
-            {oyun.tur}, {oyun.platform}
-          </p>
+    <article className="group flex flex-col">
+      <div className="relative transition-transform duration-200 group-hover:-translate-y-1">
+        <button
+          onClick={() => onDuzenle(oyun)}
+          className="block w-full rounded-lg text-left"
+          aria-label={`${oyun.ad} oyununu düzenle`}
+        >
+          <Kapak ad={oyun.ad} tur={oyun.tur} platformlar={[oyun.platform]} />
+        </button>
+        <div className="pointer-events-none absolute -right-2 -top-2">
+          <PuanRozeti puan={oyun.puan} boyut="kucuk" />
         </div>
-        <PuanRozeti puan={oyun.puan} />
       </div>
 
-      {oyun.not && <p className="line-clamp-2 text-sm leading-relaxed text-yazi/85">{oyun.not}</p>}
-
-      <div className="mt-auto flex items-center gap-2 pt-1">
-        <span className="flex items-center gap-2 text-sm font-bold" style={{ color: durum.renk }}>
-          <span className="size-2 rounded-full" style={{ background: durum.renk }} aria-hidden />
+      <div className="mt-3 flex items-center gap-2">
+        <span className="size-2 shrink-0 rounded-full" style={{ background: durum.renk }} aria-hidden />
+        <span className="truncate text-sm font-bold" style={{ color: durum.renk }}>
           {durum.ad}
         </span>
+        <span className="ml-auto shrink-0 text-xs text-soluk">{oyun.tur}</span>
+      </div>
 
-        <div className="ml-auto flex gap-1">
-          <button
-            onClick={() => onDuzenle(oyun)}
-            className="rounded-lg px-3 py-1.5 text-sm text-soluk hover:bg-raf-acik hover:text-yazi"
-          >
-            Düzenle
-          </button>
-          <button
-            onClick={() => onSil(oyun)}
-            className="rounded-lg px-3 py-1.5 text-sm text-soluk hover:bg-birakti/15 hover:text-birakti"
-          >
-            Sil
-          </button>
-        </div>
+      {oyun.not && <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-soluk">{oyun.not}</p>}
+
+      <div className="mt-2 flex gap-1 text-sm">
+        <button
+          onClick={() => onDuzenle(oyun)}
+          className="rounded-md px-2 py-1 text-soluk hover:bg-raf-acik hover:text-yazi"
+        >
+          Düzenle
+        </button>
+        <button
+          onClick={() => onSil(oyun)}
+          className="rounded-md px-2 py-1 text-soluk hover:bg-birakti/15 hover:text-birakti"
+        >
+          Sil
+        </button>
       </div>
     </article>
   )

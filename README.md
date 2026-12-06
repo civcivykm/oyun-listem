@@ -15,7 +15,7 @@ Oynadığın oyunları kaydedip puanladığın, puanlarına göre de yeni oyun �
 | İşlem | Nasıl yapılır? |
 |---|---|
 | Ekle | Üstteki **Oyun ekle** butonu. Oyun adı yazılırken hazır katalogdan öneri gelir; katalogdaki bir oyun seçilirse tür ve platform otomatik dolar. |
-| Listele | **Oyunlarım** sayfası. Ada göre arama; duruma, türe ve platforma göre filtreleme; son eklenen, puan veya ada göre sıralama. |
+| Listele | **Oyunlarım** sayfası. Oyunlar kapaklarıyla raf düzeninde listelenir. Durum sekmeleri (sayılarıyla), ada göre arama, türe ve platforma göre filtreleme; son eklenen, puan veya ada göre sıralama. |
 | Güncelle | Kartın üzerindeki **Düzenle** butonu. |
 | Sil | Kartın üzerindeki **Sil** butonu (onay penceresiyle). |
 
@@ -33,8 +33,9 @@ Oynadığın oyunları kaydedip puanladığın, puanlarına göre de yeni oyun �
 
 **Diğer özellikler**
 
-- **Öneriler sayfası:** Yüksek puan verdiğin oyunların türlerine ve özelliklerine (açık dünya, hikaye odaklı vb.) göre 287 oyunluk katalogdan (2004–2026 arası; PC, PlayStation, Xbox, Nintendo Switch ve mobil) öneri yapar. Düşük puan verdiğin oyunlara benzeyenleri geri plana atar. Önerilen oyun tek tıkla listeye eklenebilir.
-- **Kalıcı veri:** Liste LocalStorage'da tutulur; sayfa yenilense de kaybolmaz. Liste boşken **Örnek oyunlarla dene** butonuyla hazır örnekler yüklenebilir.
+- **Öneriler sayfası:** Yüksek puan verdiğin oyunların türlerine ve özelliklerine (açık dünya, hikaye odaklı vb.) göre 633 oyunluk katalogdan öneri yapar. Katalogda 1997–2026 arası oyunlar, Call of Duty gibi serilerin tüm oyunları, Metin2, Knight Online, Aion 2 gibi MMORPG'ler ve mobil oyunlar bulunur. En uygun öneri büyük gösterilir; **Daha fazla öner** ile liste uzatılabilir. Düşük puan verdiğin oyunlara benzeyenleri geri plana atar. Önerilen oyun tek tıkla listeye eklenebilir.
+- **Oyun kapakları:** Her oyun için türüne göre renk ve desenle otomatik bir kapak çizilir; üstteki şerit platformu gösterir (PlayStation mavi, Xbox yeşil, Switch kırmızı). Kapaklar görsel dosya değil, CSS ile oluşturulur.
+- **Kalıcı veri:** Liste LocalStorage'da tutulur; sayfa yenilense de kaybolmaz. Yeni hesap boş listeyle başlar; istenirse **Örnek oyunlarla dene** butonuyla hazır örnekler yüklenebilir.
 - **Doğrulama:** Aynı oyun iki kez eklenemez; oynanan oyunlar için 1–10 arası puan zorunludur.
 - **Mobil uyumlu** tasarım.
 
@@ -82,7 +83,9 @@ src/
 │   ├── FiltreCubugu.tsx
 │   ├── OnayPenceresi.tsx
 │   ├── Ozet.tsx
-│   └── PuanRozeti.tsx
+│   ├── PuanRozeti.tsx
+│   ├── Kapak.tsx           # Oyun kapağı
+│   └── DurumSekmeleri.tsx
 ├── pages/             # Sayfalar
 │   ├── OyunlarimSayfasi.tsx
 │   ├── OnerilerSayfasi.tsx
@@ -102,6 +105,7 @@ src/
 ├── utils/
 │   ├── oneri.ts            # Öneri algoritması
 │   ├── sifre.ts            # Şifre özetleme (PBKDF2)
+│   ├── kapak.ts            # Kapak renkleri ve desenleri
 │   └── sabitler.ts         # Türler, platformlar, durumlar
 ├── App.tsx
 ├── main.tsx

@@ -4,6 +4,7 @@ export const TURLER = [
   'Aksiyon',
   'Macera',
   'RPG',
+  'MMORPG',
   'FPS',
   'Strateji',
   'Simülasyon',

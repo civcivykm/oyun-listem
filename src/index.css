@@ -4,13 +4,13 @@
   --font-baslik: "Bricolage Grotesque", system-ui, sans-serif;
   --font-govde: "Atkinson Hyperlegible", system-ui, sans-serif;
 
-  --color-gece: #1b1f3b;
-  --color-raf: #252a4f;
-  --color-raf-acik: #31376a;
-  --color-cizgi: #3d4479;
-  --color-yazi: #eef0ff;
-  --color-soluk: #a3a8d6;
-  --color-puan: #ffc94a;
+  --color-gece: #16132b;
+  --color-raf: #211c3f;
+  --color-raf-acik: #2d2754;
+  --color-cizgi: #3d3570;
+  --color-yazi: #f4f1ff;
+  --color-soluk: #aba4d6;
+  --color-puan: #ffd23f;
 
   --color-oynuyor: #3dd6c6;
   --color-bitirdi: #7bd88f;
@@ -19,7 +19,11 @@
 }
 
 html {
-  background: var(--color-gece);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(124 108 242 / 0.18), transparent 70%),
+    radial-gradient(40rem 24rem at -10% 10%, rgb(241 91 181 / 0.10), transparent 70%),
+    var(--color-gece);
+  background-attachment: fixed;
   color: var(--color-yazi);
   font-family: var(--font-govde);
 }
@@ -34,7 +38,8 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(10 12 30 / 0.7);
+  background: rgb(8 6 22 / 0.75);
+  backdrop-filter: blur(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {

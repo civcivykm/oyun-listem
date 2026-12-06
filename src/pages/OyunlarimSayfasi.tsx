@@ -5,6 +5,8 @@ import FiltreCubugu from '../components/FiltreCubugu'
 import OnayPenceresi from '../components/OnayPenceresi'
 import OyunKarti from '../components/OyunKarti'
 import Ozet from '../components/Ozet'
+import DurumSekmeleri from '../components/DurumSekmeleri'
+import Kapak from '../components/Kapak'
 
 interface Props {
   onYeniOyun: () => void
@@ -50,9 +52,20 @@ export default function OyunlarimSayfasi({ onYeniOyun, onDuzenle, onBildir }: Pr
 
   if (oyunlar.length === 0) {
     return (
-      <section className="mx-auto max-w-xl px-5 py-24 text-center">
-        <h1 className="font-baslik text-4xl font-extrabold">Listen şimdilik boş</h1>
-        <p className="mt-3 text-lg text-soluk">Oynadığın ilk oyunu ekle, puanını ver; öneriler de buna göre şekillensin.</p>
+      <section className="mx-auto flex max-w-3xl flex-col items-center px-5 py-20 text-center">
+        <div className="relative h-52 w-72" aria-hidden>
+          <div className="absolute left-3 top-8 w-32 -rotate-12 opacity-75">
+            <Kapak ad="The Witcher 3: Wild Hunt" tur="RPG" boyut="kucuk" />
+          </div>
+          <div className="absolute right-3 top-8 w-32 rotate-12 opacity-75">
+            <Kapak ad="Stardew Valley" tur="Simülasyon" boyut="kucuk" />
+          </div>
+          <div className="absolute left-1/2 top-0 w-36 -translate-x-1/2">
+            <Kapak ad="Hollow Knight" tur="Platform" boyut="kucuk" />
+          </div>
+        </div>
+        <h1 className="mt-10 font-baslik text-4xl font-extrabold tracking-tight">Rafın şimdilik boş</h1>
+        <p className="mt-3 max-w-md text-lg text-soluk">Oynadığın ilk oyunu ekle ve puanla. Önerilerin de puanlarına göre şekillenir.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button onClick={onYeniOyun} className="rounded-full bg-puan px-7 py-3 font-bold text-gece hover:brightness-110">
             İlk oyunu ekle
@@ -69,25 +82,28 @@ export default function OyunlarimSayfasi({ onYeniOyun, onDuzenle, onBildir }: Pr
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-16 pt-10">
-      <h1 className="font-baslik text-4xl font-extrabold tracking-tight sm:text-5xl">Oyunlarım</h1>
+    <section className="mx-auto max-w-6xl px-5 pb-20 pt-10">
+      <h1 className="font-baslik text-5xl font-extrabold tracking-tight sm:text-6xl">Oyunlarım</h1>
       <div className="mt-3">
         <Ozet oyunlar={oyunlar} />
       </div>
 
       <div className="mt-8">
+        <DurumSekmeleri oyunlar={oyunlar} secili={filtre.durum} onSec={(durum) => setFiltre({ ...filtre, durum })} />
+      </div>
+      <div className="mt-3">
         <FiltreCubugu filtre={filtre} onDegistir={setFiltre} />
       </div>
 
       {gorunenler.length === 0 ? (
-        <div className="mt-12 text-center text-soluk">
+        <div className="mt-16 text-center text-soluk">
           <p>Bu filtrelere uyan oyun yok.</p>
           <button onClick={() => setFiltre(BASLANGIC_FILTRESI)} className="mt-3 font-bold text-puan hover:underline">
             Filtreleri temizle
           </button>
         </div>
       ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {gorunenler.map((oyun) => (
             <OyunKarti key={oyun.id} oyun={oyun} onDuzenle={onDuzenle} onSil={setSilinecek} />
           ))}
