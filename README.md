@@ -4,7 +4,7 @@ Oynadığın oyunları kaydedip puanladığın, puanlarına göre de yeni oyun �
 
 > Software Persona — Web Geliştirme; JavaScript eğitimi bitirme projesidir.
 
-**Canlı sürüm:** _Netlify linki buraya eklenecek_
+**Canlı sürüm:** https://oyun-listem.netlify.app
 
 ![Oyunlarım sayfası](docs/oyunlarim.png)
 
