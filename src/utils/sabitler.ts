@@ -15,6 +15,8 @@ export const TURLER = [
   'MOBA',
   'Sandbox',
   'Roguelike',
+  'Dövüş',
+  'Parti',
 ]
 
 export const PLATFORMLAR = ['PC', 'PlayStation', 'Xbox', 'Nintendo Switch', 'Mobil']

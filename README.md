@@ -33,7 +33,7 @@ Oynadığın oyunları kaydedip puanladığın, puanlarına göre de yeni oyun �
 
 **Diğer özellikler**
 
-- **Öneriler sayfası:** Yüksek puan verdiğin oyunların türlerine ve özelliklerine (açık dünya, hikaye odaklı vb.) göre 35 oyunluk katalogdan öneri yapar. Düşük puan verdiğin oyunlara benzeyenleri geri plana atar. Önerilen oyun tek tıkla listeye eklenebilir.
+- **Öneriler sayfası:** Yüksek puan verdiğin oyunların türlerine ve özelliklerine (açık dünya, hikaye odaklı vb.) göre 287 oyunluk katalogdan (2004–2026 arası; PC, PlayStation, Xbox, Nintendo Switch ve mobil) öneri yapar. Düşük puan verdiğin oyunlara benzeyenleri geri plana atar. Önerilen oyun tek tıkla listeye eklenebilir.
 - **Kalıcı veri:** Liste LocalStorage'da tutulur; sayfa yenilense de kaybolmaz. Liste boşken **Örnek oyunlarla dene** butonuyla hazır örnekler yüklenebilir.
 - **Doğrulama:** Aynı oyun iki kez eklenemez; oynanan oyunlar için 1–10 arası puan zorunludur.
 - **Mobil uyumlu** tasarım.
