@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-baslik: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-govde: "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  --color-gece: #1b1f3b;
+  --color-raf: #252a4f;
+  --color-raf-acik: #31376a;
+  --color-cizgi: #3d4479;
+  --color-yazi: #eef0ff;
+  --color-soluk: #a3a8d6;
+  --color-puan: #ffc94a;
+
+  --color-oynuyor: #3dd6c6;
+  --color-bitirdi: #7bd88f;
+  --color-birakti: #ff8a7a;
+  --color-oynayacak: #b3a6ff;
+}
+
+html {
+  background: var(--color-gece);
+  color: var(--color-yazi);
+  font-family: var(--font-govde);
+}
+
+body {
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-puan);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(10 12 30 / 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
