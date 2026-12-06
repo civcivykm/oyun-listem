@@ -25,3 +25,6 @@ dist-ssr
 
 # Ortam degiskenleri
 .env
+
+# Yukleme betigi
+github-yukle.bat
