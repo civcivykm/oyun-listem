@@ -34,7 +34,8 @@ Oynadığın oyunları kaydedip puanladığın, puanlarına göre de yeni oyun �
 **Diğer özellikler**
 
 - **Öneriler sayfası:** Yüksek puan verdiğin oyunların türlerine ve özelliklerine (açık dünya, hikaye odaklı vb.) göre 633 oyunluk katalogdan öneri yapar. Katalogda 1997–2026 arası oyunlar, Call of Duty gibi serilerin tüm oyunları, Metin2, Knight Online, Aion 2 gibi MMORPG'ler ve mobil oyunlar bulunur. En uygun öneri büyük gösterilir; **Daha fazla öner** ile liste uzatılabilir. Düşük puan verdiğin oyunlara benzeyenleri geri plana atar. Önerilen oyun tek tıkla listeye eklenebilir.
-- **Oyun kapakları:** Her oyun için türüne göre renk ve desenle otomatik bir kapak çizilir; üstteki şerit platformu gösterir (PlayStation mavi, Xbox yeşil, Switch kırmızı). Kapaklar görsel dosya değil, CSS ile oluşturulur.
+- **Oyun görselleri:** Kapaklarda oyunun görseli [RAWG](https://rawg.io) veritabanından otomatik çekilir ve tarayıcıda önbelleğe alınır. Görsel bulunamazsa türüne göre renk ve desenle çizilmiş bir kapak gösterilir. Üstteki şerit platformu gösterir (PlayStation mavi, Xbox yeşil, Switch kırmızı).
+- **Tema:** Siyah-kırmızı renkler, arka planda örümcek ağı deseni ve çizgi roman baskısını andıran Ben-Day noktaları.
 - **Kalıcı veri:** Liste LocalStorage'da tutulur; sayfa yenilense de kaybolmaz. Yeni hesap boş listeyle başlar; istenirse **Örnek oyunlarla dene** butonuyla hazır örnekler yüklenebilir.
 - **Doğrulama:** Aynı oyun iki kez eklenemez; oynanan oyunlar için 1–10 arası puan zorunludur.
 - **Mobil uyumlu** tasarım.
@@ -46,6 +47,7 @@ Oynadığın oyunları kaydedip puanladığın, puanlarına göre de yeni oyun �
 - [Tailwind CSS 4](https://tailwindcss.com)
 - [React Router](https://reactrouter.com) (sayfa yönlendirme)
 - React **Context API** (uygulama genelinde veri yönetimi) ve **LocalStorage**
+- [RAWG API](https://rawg.io/apidocs) (oyun görselleri)
 - [Netlify](https://www.netlify.com) (yayın)
 
 ## Kurulum
@@ -60,6 +62,14 @@ npm run dev
 ```
 
 Tarayıcıda `http://localhost:5173` adresini açın.
+
+### Oyun görselleri için RAWG anahtarı (isteğe bağlı)
+
+1. [rawg.io/apidocs](https://rawg.io/apidocs) adresinden ücretsiz bir API anahtarı alın.
+2. Proje klasöründe `.env.example` dosyasını `.env` adıyla kopyalayıp anahtarı yazın: `VITE_RAWG_ANAHTARI=anahtarınız`
+3. Netlify'da aynı değişkeni **Site configuration → Environment variables** bölümüne ekleyin.
+
+Anahtar girilmezse site çizim kapaklarla çalışmaya devam eder.
 
 Yayına hazır sürümü üretmek için:
 
@@ -106,6 +116,7 @@ src/
 │   ├── oneri.ts            # Öneri algoritması
 │   ├── sifre.ts            # Şifre özetleme (PBKDF2)
 │   ├── kapak.ts            # Kapak renkleri ve desenleri
+│   ├── gorsel.ts           # RAWG'den görsel çekme ve önbellek
 │   └── sabitler.ts         # Türler, platformlar, durumlar
 ├── App.tsx
 ├── main.tsx

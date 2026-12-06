@@ -14,7 +14,7 @@ export default function OyunKarti({ oyun, onDuzenle, onSil }: Props) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative transition-transform duration-200 group-hover:-translate-y-1">
+      <div className="relative rounded-lg transition-[transform,box-shadow] duration-200 group-hover:-translate-x-1 group-hover:-translate-y-1 group-hover:shadow-[6px_6px_0_var(--color-puan)]">
         <button
           onClick={() => onDuzenle(oyun)}
           className="block w-full rounded-lg text-left"

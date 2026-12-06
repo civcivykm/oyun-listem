@@ -64,7 +64,7 @@ export default function OyunlarimSayfasi({ onYeniOyun, onDuzenle, onBildir }: Pr
             <Kapak ad="Hollow Knight" tur="Platform" boyut="kucuk" />
           </div>
         </div>
-        <h1 className="mt-10 font-baslik text-4xl font-extrabold tracking-tight">Rafın şimdilik boş</h1>
+        <h1 className="baski mt-10 font-baslik text-5xl font-extrabold">Rafın şimdilik boş</h1>
         <p className="mt-3 max-w-md text-lg text-soluk">Oynadığın ilk oyunu ekle ve puanla. Önerilerin de puanlarına göre şekillenir.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button onClick={onYeniOyun} className="rounded-full bg-puan px-7 py-3 font-bold text-gece hover:brightness-110">
@@ -83,7 +83,7 @@ export default function OyunlarimSayfasi({ onYeniOyun, onDuzenle, onBildir }: Pr
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20 pt-10">
-      <h1 className="font-baslik text-5xl font-extrabold tracking-tight sm:text-6xl">Oyunlarım</h1>
+      <h1 className="baski font-baslik text-6xl font-extrabold leading-none sm:text-8xl">Oyunlarım</h1>
       <div className="mt-3">
         <Ozet oyunlar={oyunlar} />
       </div>

@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-baslik: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-baslik: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --font-govde: "Atkinson Hyperlegible", system-ui, sans-serif;
 
-  --color-gece: #16132b;
-  --color-raf: #211c3f;
-  --color-raf-acik: #2d2754;
-  --color-cizgi: #3d3570;
-  --color-yazi: #f4f1ff;
-  --color-soluk: #aba4d6;
-  --color-puan: #ffd23f;
+  --color-gece: #0c0b10;
+  --color-raf: #17151d;
+  --color-raf-acik: #24212c;
+  --color-cizgi: #36323f;
+  --color-yazi: #f6f3ef;
+  --color-soluk: #aaa5b3;
+  --color-puan: #ff3a3f;
 
-  --color-oynuyor: #3dd6c6;
-  --color-bitirdi: #7bd88f;
-  --color-birakti: #ff8a7a;
-  --color-oynayacak: #b3a6ff;
+  --color-oynuyor: #45c6ff;
+  --color-bitirdi: #6fe08a;
+  --color-birakti: #9d98a6;
+  --color-oynayacak: #ffcf4a;
 }
 
 html {
   background:
-    radial-gradient(60rem 30rem at 85% -10%, rgb(124 108 242 / 0.18), transparent 70%),
-    radial-gradient(40rem 24rem at -10% 10%, rgb(241 91 181 / 0.10), transparent 70%),
+    radial-gradient(55rem 32rem at 100% -5%, rgb(255 58 63 / 0.22), transparent 70%),
+    radial-gradient(40rem 30rem at -10% 105%, rgb(255 58 63 / 0.12), transparent 70%),
     var(--color-gece);
   background-attachment: fixed;
   color: var(--color-yazi);
@@ -38,7 +38,7 @@ body {
 }
 
 dialog::backdrop {
-  background: rgb(8 6 22 / 0.75);
+  background: rgb(6 5 8 / 0.8);
   backdrop-filter: blur(3px);
 }
 
@@ -47,4 +47,14 @@ dialog::backdrop {
     animation: none !important;
     transition: none !important;
   }
+}
+
+.baski {
+  font-style: italic;
+  text-shadow: 0.06em 0.05em 0 var(--color-puan);
+}
+
+.benday {
+  background-image: radial-gradient(var(--color-puan) 1.1px, transparent 1.5px);
+  background-size: 9px 9px;
 }

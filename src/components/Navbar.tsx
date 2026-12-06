@@ -16,7 +16,7 @@ export default function Navbar({ onOyunEkle }: Props) {
   const { kullanici, cikisYap } = useOturum()
 
   return (
-    <header className="sticky top-0 z-20 border-b border-cizgi/50 bg-gece/80 backdrop-blur-md">
+    <header className="sticky top-0 z-20 border-b-2 border-puan bg-gece/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-5 py-3">
         <NavLink to="/" className="mr-2">
           <Logo />

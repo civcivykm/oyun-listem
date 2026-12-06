@@ -23,5 +23,5 @@ dist-ssr
 *.sln
 *.sw?
 
-# Yukleme betigi
-github-yukle.bat
+# Ortam degiskenleri
+.env

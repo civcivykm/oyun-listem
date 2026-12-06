@@ -1,5 +1,7 @@
 import type { FormEvent, ReactNode } from 'react'
 import Kapak from './Kapak'
+import AgArkaPlan from './AgArkaPlan'
+import KaynakNotu from './KaynakNotu'
 import Logo from './Logo'
 
 interface Props {
@@ -48,17 +50,18 @@ export default function HesapCercevesi({ baslik, aciklama, hata, bekliyor, buton
         </div>
         <div className="absolute inset-0 bg-linear-to-t from-gece via-gece/50 to-gece/10" />
         <div className="absolute inset-x-0 bottom-0 p-12">
-          <p className="max-w-md font-baslik text-5xl font-extrabold leading-[1.02] tracking-tight">Oynadığın her oyun, tek bir rafta.</p>
+          <p className="baski max-w-md font-baslik text-7xl font-extrabold leading-[0.95]">Oynadığın her oyun, tek bir rafta.</p>
           <p className="mt-4 max-w-sm text-soluk">Puanla, takip et; zevkine göre yeni oyunlar keşfet.</p>
         </div>
       </aside>
 
-      <main className="flex flex-col items-center justify-center px-5 py-12">
+      <main className="relative flex flex-col items-center justify-center px-5 py-12">
+        <AgArkaPlan />
         <Logo />
 
-        <form onSubmit={onGonder} noValidate className="mt-8 flex w-full max-w-sm flex-col gap-4 rounded-3xl border border-cizgi bg-raf/90 p-7">
+        <form onSubmit={onGonder} noValidate className="mt-8 flex w-full max-w-sm flex-col gap-4 rounded-3xl border border-cizgi bg-raf/95 p-7 shadow-[8px_8px_0_var(--color-puan)]">
           <div>
-            <h1 className="font-baslik text-3xl font-extrabold tracking-tight">{baslik}</h1>
+            <h1 className="font-baslik text-4xl font-extrabold">{baslik}</h1>
             <p className="mt-1.5 text-soluk">{aciklama}</p>
           </div>
 
@@ -84,6 +87,9 @@ export default function HesapCercevesi({ baslik, aciklama, hata, bekliyor, buton
         <p className="mt-6 max-w-sm text-center text-xs text-soluk">
           Hesabın ve oyun listen bu tarayıcıda saklanır; başka bir cihazdan girdiğinde görünmez.
         </p>
+        <div className="mt-2">
+          <KaynakNotu />
+        </div>
       </main>
     </div>
   )

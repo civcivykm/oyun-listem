@@ -25,6 +25,12 @@ export default function OyunFormu({ acik, duzenlenen, baslangicVerisi, mevcutAdl
     duzenlenen ? { ...duzenlenen } : { ...BOS_FORM, ...baslangicVerisi },
   )
   const [hata, setHata] = useState('')
+  const [gorselAdi, setGorselAdi] = useState(() => form.ad.trim())
+
+  useEffect(() => {
+    const zamanlayici = window.setTimeout(() => setGorselAdi(form.ad.trim()), 450)
+    return () => window.clearTimeout(zamanlayici)
+  }, [form.ad])
 
   useEffect(() => {
     if (acik) pencere.current?.showModal()
@@ -80,51 +86,54 @@ export default function OyunFormu({ acik, duzenlenen, baslangicVerisi, mevcutAdl
       className="m-auto max-h-[92svh] w-[min(34rem,92vw)] rounded-3xl border border-cizgi bg-raf p-0 text-yazi"
     >
       <form onSubmit={gonder} className="flex flex-col gap-4 p-6">
-        <div className="flex items-end gap-4">
+        <h2 className="font-baslik text-3xl font-extrabold leading-tight">{duzenlenen ? 'Oyunu düzenle' : 'Yeni oyun ekle'}</h2>
+
+        <div className="flex gap-4">
           <Kapak
             ad={form.ad.trim() || 'Oyun adı'}
+            gorselAdi={gorselAdi}
             tur={form.tur}
             platformlar={[form.platform]}
             boyut="kucuk"
-            className="w-20 shrink-0 sm:w-24"
+            className="w-24 shrink-0 self-start sm:w-32"
           />
-          <h2 className="font-baslik text-2xl font-extrabold leading-tight">{duzenlenen ? 'Oyunu düzenle' : 'Yeni oyun ekle'}</h2>
-        </div>
-
-        <label className="flex flex-col gap-1.5 text-sm font-bold text-soluk">
-          Oyun adı
-          <input
-            value={form.ad}
-            onChange={(e) => adDegisti(e.target.value)}
-            list="katalog-oyunlari"
-            placeholder="Örn. Hollow Knight"
-            className={alanSinifi}
-            autoFocus
-          />
-          <datalist id="katalog-oyunlari">
-            {KATALOG.map((k) => (
-              <option key={k.ad} value={k.ad} />
-            ))}
-          </datalist>
-        </label>
-
-        <div className="grid grid-cols-2 gap-3">
+          <div className="flex min-w-0 flex-1 flex-col gap-4">
           <label className="flex flex-col gap-1.5 text-sm font-bold text-soluk">
-            Tür
-            <select value={form.tur} onChange={(e) => setForm({ ...form, tur: e.target.value })} className={alanSinifi}>
-              {TURLER.map((t) => (
-                <option key={t}>{t}</option>
+            Oyun adı
+            <input
+              value={form.ad}
+              onChange={(e) => adDegisti(e.target.value)}
+              list="katalog-oyunlari"
+              placeholder="Örn. Hollow Knight"
+              className={alanSinifi}
+              autoFocus
+            />
+            <datalist id="katalog-oyunlari">
+              {KATALOG.map((k) => (
+                <option key={k.ad} value={k.ad} />
               ))}
-            </select>
+            </datalist>
           </label>
-          <label className="flex flex-col gap-1.5 text-sm font-bold text-soluk">
-            Platform
-            <select value={form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value })} className={alanSinifi}>
-              {PLATFORMLAR.map((p) => (
-                <option key={p}>{p}</option>
-              ))}
-            </select>
-          </label>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="flex flex-col gap-1.5 text-sm font-bold text-soluk">
+              Tür
+              <select value={form.tur} onChange={(e) => setForm({ ...form, tur: e.target.value })} className={alanSinifi}>
+                {TURLER.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1.5 text-sm font-bold text-soluk">
+              Platform
+              <select value={form.platform} onChange={(e) => setForm({ ...form, platform: e.target.value })} className={alanSinifi}>
+                {PLATFORMLAR.map((p) => (
+                  <option key={p}>{p}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          </div>
         </div>
 
         <fieldset className="flex flex-col gap-2">

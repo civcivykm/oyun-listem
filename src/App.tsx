@@ -6,6 +6,8 @@ import { OyunProvider } from './context/OyunContext'
 import { useOyunlar } from './context/useOyunlar'
 import { OturumProvider } from './context/OturumContext'
 import { useOturum } from './context/useOturum'
+import AgArkaPlan from './components/AgArkaPlan'
+import KaynakNotu from './components/KaynakNotu'
 import Navbar from './components/Navbar'
 import OyunFormu from './components/OyunFormu'
 import OyunlarimSayfasi from './pages/OyunlarimSayfasi'
@@ -73,6 +75,7 @@ function Uygulama() {
 
   return (
     <>
+      <AgArkaPlan />
       <Navbar onOyunEkle={() => yeniOyunFormu()} />
 
       <main>
@@ -84,6 +87,7 @@ function Uygulama() {
           <Route path="*" element={<BulunamadiSayfasi />} />
         </Routes>
       </main>
+      <KaynakNotu />
 
       <OyunFormu
         key={formAnahtari}

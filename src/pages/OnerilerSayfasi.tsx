@@ -47,7 +47,7 @@ export default function OnerilerSayfasi({ onListeyeEkle }: Props) {
     <section className="mx-auto max-w-6xl px-5 pb-20 pt-10">
       <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
         <div className="max-w-2xl">
-          <h1 className="font-baslik text-5xl font-extrabold tracking-tight sm:text-6xl">Sana önerilenler</h1>
+          <h1 className="baski font-baslik text-6xl font-extrabold leading-none sm:text-8xl">Sana önerilenler</h1>
           <p className="mt-3 text-soluk">
             Yüksek puan verdiğin oyunların türüne ve özelliklerine bakıp {KATALOG.length} oyunluk katalogdan seçiyoruz. Düşük puan verdiklerine
             benzeyenler geride kalıyor.
@@ -74,12 +74,12 @@ export default function OnerilerSayfasi({ onListeyeEkle }: Props) {
         <p className="mt-16 text-center text-soluk">Bu platformda zevkine uyan yeni bir oyun bulamadık. Başka bir platform seçmeyi dene.</p>
       ) : (
         <>
-          <article className="mt-10 grid gap-6 rounded-3xl border border-cizgi/70 bg-raf/70 p-5 sm:grid-cols-[13rem_1fr] sm:p-6">
+          <article className="mt-10 grid gap-6 rounded-3xl border border-cizgi/70 bg-raf/80 p-5 shadow-[8px_8px_0_var(--color-puan)] sm:grid-cols-[13rem_1fr] sm:p-6">
             <Kapak ad={ilk.oyun.ad} tur={ilk.oyun.tur} platformlar={ilk.oyun.platformlar} boyut="buyuk" className="w-44 sm:w-full" />
             <div className="flex flex-col gap-4 sm:py-2">
               <p className="font-bold text-puan">En çok sana uyan</p>
               <div>
-                <h2 className="font-baslik text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{ilk.oyun.ad}</h2>
+                <h2 className="font-baslik text-4xl font-extrabold leading-none sm:text-5xl">{ilk.oyun.ad}</h2>
                 <p className="mt-1 text-soluk">{bilgi(ilk.oyun)}</p>
               </div>
               <Nedenler nedenler={ilk.nedenler} />
